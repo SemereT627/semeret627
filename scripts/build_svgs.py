@@ -142,7 +142,7 @@ def hero():
 </g>
 {rows}
 <g class="rise" {delay(7, .09, .5)}><rect x="836" y="362" width="16" height="3" rx="1.5" fill="#078930"/><rect x="854" y="362" width="16" height="3" rx="1.5" fill="#FCDD09"/><rect x="872" y="362" width="16" height="3" rx="1.5" fill="#DA121A"/>
-<text x="898" y="367" class="mono" font-size="11" fill="{DIM}">made in ethiopia</text></g>
+<text x="898" y="367" class="mono" font-size="11" fill="{DIM}">made in Ethiopia</text></g>
 """
     defs = f"""<linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0">
 <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="{VIOLET}"/><stop offset="1" stop-color="{CYAN}"/>
