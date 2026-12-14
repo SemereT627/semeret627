@@ -1,51 +1,59 @@
-<h1 align="center">Hi, I'm Semere 👋</h1>
-<p align="center"><b>Software Engineer · Full Stack Developer</b> · Addis Ababa, Ethiopia 🇪🇹</p>
+<div align="center">
 
-<p align="center">
-  <a href="https://x.com/Semere627"><img src="https://img.shields.io/badge/X-@Semere627-000?logo=x&logoColor=white" alt="X" /></a>
-  <a href="https://www.linkedin.com/in/semere-talegngeta/"><img src="https://img.shields.io/badge/LinkedIn-0077B5?logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://medium.com/@se.semere.talegngeta"><img src="https://img.shields.io/badge/Medium-000?logo=medium&logoColor=white" alt="Medium" /></a>
-  <img src="https://komarev.com/ghpvc/?username=SemereT627&color=0e75b6&style=flat" alt="profile views" />
-</p>
+<img src="assets/hero.svg" width="100%" alt="Semere Talegngeta — Software Engineer and Full Stack Developer in Addis Ababa" />
 
-I build full-stack web and mobile products for real businesses — mostly with **TypeScript, Next.js, React Native/Expo and Supabase**. Lately: tools for Ethiopian retailers and small sellers.
+<br/>
 
-- 🏢 Frontend Engineer @ **Digicom Intelligent Systems**
-- ⚡ Currently working with **TanStack Start** and **React Native**
-- 🧠 Focused on **UI architecture, performance & DX**
+I build web & mobile products for real businesses — ledgers, inventory, dashboards and the tools around them.<br/>
+Frontend Engineer at **Digicom Intelligent Systems**, focused on **UI architecture, performance and DX**.
 
-### 🚀 What I'm building
+<br/>
 
-| Project | What it does | Links |
-|---|---|---|
-| **Fleet Management System** | Cross-platform fleet tracking and operations platform, built with React Native and TanStack Start. | — |
-| **VatFlow** | Ledger & VAT desk for small Ethiopian retailers — receipts with VAT categories, seller management, Ministry-ready VAT exports, Ethiopian calendar dates. Offline-first mobile app syncs to the web dashboard. | [web](https://github.com/SemereT627/vatflow-web) · [mobile](https://github.com/SemereT627/vatflow-mobile) · [live](https://vatflow-web.vercel.app) |
-| **Kiln** | Inventory, sales and order management for a ceramics business — admin dashboard plus a seller app. | [web](https://github.com/SemereT627/kiln-web) · [mobile](https://github.com/SemereT627/kiln-mobile) · [live](https://acsm-ruby.vercel.app) |
-| **Pulse** | Next.js web app. | [repo](https://github.com/SemereT627/pulse) · [live](https://pulse-semere-talegngetas-projects.vercel.app) |
-| **Motionary** | Next.js web app. | [repo](https://github.com/SemereT627/motionary) |
+<img src="assets/label-work.svg" width="100%" alt="01 — Selected work" />
 
-### 🛠️ Tech I use
+<a href="https://github.com/SemereT627/vatflow-web"><img src="assets/vatflow.svg" width="100%" alt="VatFlow — ledger and VAT desk for small Ethiopian retailers" /></a>
+<sub><a href="https://github.com/SemereT627/vatflow-web">web</a> · <a href="https://github.com/SemereT627/vatflow-mobile">mobile</a> · <a href="https://vatflow-web.vercel.app">live</a></sub>
 
-<p>
-  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,nestjs,express,tailwind,supabase,postgres,mongodb,redis,docker,aws,python,django,git,vercel&perline=9" alt="tech stack" />
-</p>
+<br/><br/>
 
-- **Web:** Next.js (App Router), TanStack Start, React, TanStack Query, shadcn/ui, Tailwind, next-intl
-- **Mobile:** Expo / React Native, offline-first sync
-- **Backend:** Supabase (Postgres + Auth), Node.js, NestJS, Express, Django, Redis
-- **Deploy:** Vercel, AWS, Docker
+<a href="https://github.com/SemereT627/kiln-web"><img src="assets/kiln.svg" width="49%" alt="Kiln — ceramics inventory, sales and orders" /></a>
+<a href="https://github.com/SemereT627/pulse"><img src="assets/pulse.svg" width="49%" alt="Pulse — weekly GitHub activity reports" /></a>
+<a href="https://github.com/SemereT627/motionary"><img src="assets/motionary.svg" width="49%" alt="Motionary — animation vocabulary reference" /></a>
+<img src="assets/fleet.svg" width="49%" alt="Fleet — fleet management platform, in progress" />
 
-### 📊 GitHub stats
+<sub>
+<b>Kiln</b> <a href="https://github.com/SemereT627/kiln-web">web</a> · <a href="https://github.com/SemereT627/kiln-mobile">mobile</a> · <a href="https://acsm-ruby.vercel.app">live</a>
+&nbsp;&nbsp;|&nbsp;&nbsp;
+<b>Pulse</b> <a href="https://github.com/SemereT627/pulse">repo</a> · <a href="https://pulse-semere-talegngetas-projects.vercel.app">live</a>
+&nbsp;&nbsp;|&nbsp;&nbsp;
+<b>Motionary</b> <a href="https://github.com/SemereT627/motionary">repo</a>
+</sub>
 
-<p>
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=SemereT627&show_icons=true&hide_border=true&theme=transparent" alt="stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SemereT627&layout=compact&hide_border=true&theme=transparent" alt="top languages" />
-</p>
-<p>
-  <img height="165" src="https://streak-stats.demolab.com?user=SemereT627&hide_border=true&theme=transparent" alt="streak" />
-  <a href="https://daily.dev/semere627"><img height="165" src="https://api.daily.dev/devcards/v2/oVR5Tc4kbZhzRSC2cMkSf.png?r=t5d&type=default" alt="Semere Talegngeta's Dev Card" /></a>
-</p>
+<br/><br/>
 
-### 🤝 Let's connect
+<img src="assets/label-stack.svg" width="100%" alt="02 — Toolbox" />
 
-Open to collaborations and freelance full-stack work — reach me on [X](https://x.com/Semere627), [LinkedIn](https://www.linkedin.com/in/semere-talegngeta/) or [Medium](https://medium.com/@se.semere.talegngeta), or open an issue on any repo.
+<img src="assets/stack.svg" width="100%" alt="Tech stack: TypeScript, React, Next.js, TanStack Start and Query, Tailwind, shadcn/ui, Motion, React Native, Expo, Supabase, PostgreSQL, Node.js, NestJS, Express, Django, Redis, MongoDB, Vercel, AWS, Docker" />
+
+<br/><br/>
+
+<img src="assets/label-activity.svg" width="100%" alt="03 — Activity" />
+
+<img src="https://github-readme-stats.vercel.app/api?username=SemereT627&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&border_radius=18&bg_color=0B0D14&title_color=C4B5FD&icon_color=67E8F9&text_color=9AA1B5&ring_color=7C3AED" width="49%" alt="GitHub stats" />
+<img src="https://streak-stats.demolab.com?user=SemereT627&hide_border=true&border_radius=18&background=0B0D14&ring=7C3AED&fire=C4B5FD&currStreakNum=E8EAF2&sideNums=E8EAF2&currStreakLabel=C4B5FD&sideLabels=9AA1B5&dates=5B6278&stroke=1C2030" width="49%" alt="Contribution streak" />
+
+<img src="https://raw.githubusercontent.com/SemereT627/semeret627/output/snake.svg" width="100%" alt="Contribution graph being eaten by a snake" />
+
+<br/><br/>
+
+<img src="assets/label-connect.svg" width="100%" alt="04 — Connect" />
+
+<br/>
+
+[**X**](https://x.com/Semere627) &nbsp;·&nbsp; [**LinkedIn**](https://www.linkedin.com/in/semere-talegngeta/) &nbsp;·&nbsp; [**Medium**](https://medium.com/@se.semere.talegngeta) &nbsp;·&nbsp; [**Telegram**](https://t.me/Semere_Talegngeta) &nbsp;·&nbsp; [**daily.dev**](https://daily.dev/semere627)
+
+<img src="assets/footer.svg" width="100%" alt="Thanks for scrolling" />
+
+<sub>Artwork is hand-written SVG — regenerate with <code>python3 scripts/build_svgs.py</code>.</sub>
+
+</div>
