@@ -130,7 +130,7 @@ def hero():
 <g class="rise" {delay(4)}>
 <rect x="72" y="300" width="660" height="96" rx="12" fill="#000" fill-opacity=".35" stroke="{LINE}"/>
 {typing(92, 334, "ls ~/projects", 0.4, 1.1, 12, "t1", prefix="$ ")}
-{typing(92, 362, "vatflow  kiln  fleet  pulse  motionary", 1.9, 1.6, 12, "t2", color=CYAN)}
+{typing(92, 362, "vatflow  kiln  msync  buildatlas  omnifleet  awashlink", 1.9, 1.6, 12, "t2", color=CYAN)}
 <text x="92" y="388" class="mono" font-size="15" fill="{VIOLET}">$ <tspan class="cursor" fill="{TEXT}">▍</tspan></text>
 </g>
 
@@ -167,7 +167,7 @@ def vatflow():
         for i, (k, v, c) in enumerate(rec))
     body = f"""
 <circle cx="980" cy="60" r="280" fill="url(#glowV)" opacity=".7"/>
-{card_head(48, 64, "01 · FEATURED · LEDGER & VAT", "VatFlow",
+{card_head(48, 64, "FEATURED · LEDGER & VAT", "VatFlow",
            ["A ledger & VAT desk for small Ethiopian retailers. Sellers record",
             "receipts by VAT category; admins get a dashboard, catalog, seller",
             "management and Ministry-ready VAT exports — with Ethiopian and",
@@ -210,54 +210,78 @@ def kiln():
            f'<path d="M{cx-44} {cy+8} Q{cx} {cy+18} {cx+44} {cy+8}" fill="none" stroke="{VIOLET}" stroke-opacity=".5">'
            f'<animate attributeName="d" values="M{cx-44} {cy+8} Q{cx} {cy+18} {cx+44} {cy+8};M{cx-44} {cy+8} Q{cx} {cy-2} {cx+44} {cy+8};M{cx-44} {cy+8} Q{cx} {cy+18} {cx+44} {cy+8}" dur="3s" repeatCount="indefinite"/></path>')
     visual = f'<circle cx="{cx}" cy="{cy}" r="180" fill="url(#glowV)" opacity=".6"/><g class="rise" {delay(3)}>{rings}{pot}</g>'
-    return small("02 · INVENTORY · SALES", "Kiln",
+    return small("CERAMICS · COMMERCE", "Kiln",
                  ["Inventory, sales and order", "management for a ceramics", "business — admin dashboard", "plus a seller app."],
-                 ["Next.js", "Expo", "Supabase"], visual, "Kiln — ceramics inventory, sales and orders")
+                 ["Next.js", "Expo", "Supabase", "mSync"], visual, "Kiln — ceramics inventory, sales and orders")
 
 
-def pulse():
-    pts = "300,200 340,200 356,200 368,150 382,246 396,176 408,200 452,200 468,200 480,130 494,262 508,186 520,200 584,200"
-    days = "".join(
-        f'<rect x="{318 + i*38}" y="{300-h}" width="22" height="{h}" rx="4" fill="{CYAN}" fill-opacity="{.25 + h/160:.2f}"/>'
-        f'<text x="{329 + i*38}" y="318" text-anchor="middle" class="mono" font-size="10" fill="{DIM}">{d}</text>'
-        for i, (d, h) in enumerate(zip("MTWTFSS", [30, 46, 38, 58, 50, 14, 10])))
-    visual = f"""<circle cx="440" cy="190" r="170" fill="url(#glowC)"/>
-<g class="rise" {delay(3)}><polyline points="{pts}" fill="none" stroke="{CYAN}" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="600" stroke-dashoffset="600">
-<animate attributeName="stroke-dashoffset" values="600;0;0;-600" keyTimes="0;.45;.7;1" dur="4s" repeatCount="indefinite"/></polyline>
-<circle r="4" fill="{TEXT}"><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear" path="M{pts.replace(' ', ' L')}"/></circle>
-{days}</g>"""
-    return small("03 · DEV ANALYTICS", "Pulse",
-                 ["Weekly GitHub activity", "reports — repositories,", "contributors and periods", "in one place."],
-                 ["Next.js", "TypeScript"], visual, "Pulse — weekly GitHub activity reports")
+def msync():
+    # phone on the left forwards bank SMS to the server on the right
+    px, py = 300, 70
+    bubbles = "".join(
+        f'<g><rect x="{px+12}" y="0" width="92" height="30" rx="8" fill="#ffffff" fill-opacity=".05" stroke="{LINE}"/>'
+        f'<text x="{px+20}" y="13" class="mono" font-size="8" fill="{DIM}">BANK · SMS</text>'
+        f'<text x="{px+20}" y="24" class="mono" font-size="9" fill="{GREEN}">+ credit received</text>'
+        f'<animateTransform attributeName="transform" type="translate" values="0 {py+170};0 {py+30}" dur="4.5s" begin="{i*1.5}s" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="4.5s" begin="{i*1.5}s" repeatCount="indefinite"/></g>'
+        for i in range(3))
+    packets = "".join(
+        f'<circle r="3.5" fill="{CYAN}"><animateMotion dur="1.8s" begin="{i*.6}s" repeatCount="indefinite" path="M{px+124} {py+110} C{px+170} {py+60} {px+200} {py+60} {px+246} {py+100}"/>'
+        f'<animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="{i*.6}s" repeatCount="indefinite"/></circle>'
+        for i in range(3))
+    visual = f"""<circle cx="440" cy="180" r="170" fill="url(#glowC)"/>
+<g class="rise" {delay(3)}>
+<clipPath id="screen"><rect x="{px+4}" y="{py+28}" width="108" height="168" rx="10"/></clipPath>
+<rect x="{px}" y="{py+10}" width="116" height="210" rx="18" fill="#0E1019" stroke="{MUTED}" stroke-opacity=".5"/>
+<rect x="{px+42}" y="{py+17}" width="32" height="5" rx="2.5" fill="{LINE}"/>
+<g clip-path="url(#screen)">{bubbles}</g>
+<path d="M{px+124} {py+110} C{px+170} {py+60} {px+200} {py+60} {px+246} {py+100}" fill="none" stroke="{CYAN}" stroke-opacity=".3" stroke-dasharray="4 5"/>
+{packets}
+<rect x="{px+238}" y="{py+92}" width="20" height="20" rx="5" fill="{CYAN}" fill-opacity=".15" stroke="{CYAN}"/>
+<text x="{px+248}" y="{py+136}" text-anchor="middle" class="mono" font-size="10" fill="{MUTED}">msync</text>
+<text x="{px+248}" y="{py+150}" text-anchor="middle" class="mono" font-size="10" fill="{DIM}">.semere.app</text>
+</g>"""
+    return small("PAYMENTS · ANDROID", "mSync",
+                 ["Shop phones forward bank", "'money received' SMS to one", "server — so apps like Kiln", "see payments without calling", "the bank."],
+                 ["Expo", "Kotlin", "Next.js", "Neon"], visual, "mSync — bank SMS payment signals for small businesses")
 
 
-def motionary():
-    tracks = [("ease-in-out", "0.45 0 0.55 1", None), ("back.out", None, "0;1.12;0.97;1"), ("spring", None, "0;1.25;0.88;1.06;0.98;1")]
-    out = []
-    for i, (name, spline, vals) in enumerate(tracks):
-        y = 120 + i * 64
-        x0, x1 = 330, 560
-        if spline:
-            anim = (f'<animate attributeName="cx" values="{x0};{x1};{x1};{x0}" keyTimes="0;.45;.6;1" dur="3.2s" repeatCount="indefinite" '
-                    f'calcMode="spline" keySplines="{spline};0 0 1 1;{spline}"/>')
-        else:
-            v = [float(s) for s in vals.split(";")]
-            xs = [x0 + (x1 - x0) * t for t in v]
-            n = len(xs)
-            kt = ";".join(f"{.45 * k / (n - 1):.3f}" for k in range(n)) + ";.6;1"
-            anim = (f'<animate attributeName="cx" values="{";".join(f"{x:.1f}" for x in xs)};{x1};{x0}" keyTimes="{kt}" dur="3.2s" repeatCount="indefinite" '
-                    f'calcMode="spline" keySplines="{";".join([".3 0 .4 1"] * (n + 1))}"/>')
-        out.append(f'<g class="rise" {delay(3 + i)}><text x="{x0}" y="{y-14}" class="mono" font-size="11" fill="{DIM}">{name}</text>'
-                   f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{LINE}" stroke-width="2" stroke-linecap="round"/>'
-                   f'<line x1="{x1}" y1="{y-8}" x2="{x1}" y2="{y+8}" stroke="{DIM}" stroke-dasharray="2 3"/>'
-                   f'<circle cx="{x0}" cy="{y}" r="8" fill="{VIOLET}">{anim}</circle></g>')
-    visual = f'<circle cx="460" cy="180" r="170" fill="url(#glowV)" opacity=".6"/>' + "".join(out)
-    return small("04 · MOTION VOCABULARY", "Motionary",
-                 ["The right word for the", "animation you can picture —", "CSS, Framer Motion and GSAP", "names side by side."],
-                 ["Next.js", "Motion"], visual, "Motionary — animation vocabulary reference")
+def buildatlas():
+    W, H = 1280, 380
+    steps = [("ba build -p ios -e production", "✓ signed .ipa → your object storage"),
+             ("ba submit <buildId>", "✓ uploaded to TestFlight"),
+             ("ba update --branch production", "✓ OTA update published, no rebuild")]
+    term = []
+    t = 0.3
+    for i, (cmd, out) in enumerate(steps):
+        y = 132 + i * 64
+        term.append(typing(752, y, cmd, t, 1.2, 14, f"b{i}", size=14, prefix="$ "))
+        t += 1.6
+        term.append(f'<text x="752" y="{y+24}" class="mono" font-size="13" fill="{GREEN}" opacity="0">{esc(out)}'
+                    f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{t/14:.3f};{(t+.05)/14:.3f};.96;.99;1" dur="14s" repeatCount="indefinite"/></text>')
+        t += 0.5
+    body = f"""
+<circle cx="980" cy="60" r="280" fill="url(#glowC)" opacity=".9"/>
+{card_head(48, 64, "WORK · DEVTOOLS · PUBLIC CLI ON NPM", "BuildAtlas",
+           ["Self-hosted mobile build service. Replaces EAS Build and EAS",
+            "Update with a server you own and a Mac that does the building —",
+            "signing certificates never leave your network, and an existing",
+            "eas.json works unchanged. iOS, Android, TestFlight and OTA."],
+           ["Express", "BullMQ · Redis", "Socket.IO", "Docker"], 4)}
+<g class="rise" {delay(4)}><text x="48" y="338" class="mono" font-size="13" fill="{CYAN}">npm i -g @ship-et/buildatlas-cli ↗</text></g>
+<g class="rise" {delay(2)}>
+<rect x="716" y="40" width="516" height="300" rx="14" fill="#06070B" stroke="{LINE}"/>
+<circle cx="738" cy="62" r="4" fill="#FF5F57"/><circle cx="752" cy="62" r="4" fill="#FEBC2E"/><circle cx="766" cy="62" r="4" fill="#28C840"/>
+<text x="786" y="66" class="mono" font-size="12" fill="{DIM}">~/app — buildatlas</text>
+<line x1="716" y1="84" x2="1232" y2="84" stroke="{LINE}"/>
+</g>
+{''.join(term)}
+<text x="752" y="320" class="mono" font-size="14" fill="{VIOLET}">$ <tspan class="cursor" fill="{TEXT}">▍</tspan></text>
+"""
+    return svg(W, H, "BuildAtlas — self-hosted mobile build service", body)
 
 
-def fleet():
+def omnifleet():
     route = "M320 250 C360 170 420 260 470 190 S560 120 590 160"
     dots = "".join(f'<circle cx="{x}" cy="{y}" r="1.3" fill="#fff" fill-opacity=".12"/>' for x in range(310, 600, 18) for y in range(90, 300, 18))
     visual = f"""<circle cx="460" cy="200" r="170" fill="url(#glowC)"/>{dots}
@@ -267,18 +291,36 @@ def fleet():
 <circle cx="320" cy="250" r="6" fill="{PANEL}" stroke="{TEXT}" stroke-width="2"/>
 <g><circle r="14" fill="{CYAN}" fill-opacity=".2"><animate attributeName="r" values="8;18;8" dur="1.6s" repeatCount="indefinite"/></circle>
 <circle r="6" fill="{CYAN}"/><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear" path="{route}"/></g>
-<path d="M590 160 m-9 -22 a9 9 0 1 1 18 0 c0 8 -9 18 -9 18 s-9 -10 -9 -18z" fill="{VIOLET}"/></g>"""
-    return small("05 · IN PROGRESS", "Fleet",
-                 ["Fleet management platform", "for cross-platform tracking", "and operations."],
-                 ["React Native", "TanStack Start"], visual, "Fleet — fleet management platform, in progress")
+<path d="M590 160 m-9 -22 a9 9 0 1 1 18 0 c0 8 -9 18 -9 18 s-9 -10 -9 -18z" fill="{VIOLET}"/>
+<g transform="translate(470 96)"><rect width="112" height="26" rx="13" fill="{AMBER}" fill-opacity=".12" stroke="{AMBER}" stroke-opacity=".5"/>
+<circle cx="15" cy="13" r="4" fill="{AMBER}" class="breathe"/><text x="26" y="17" class="mono" font-size="11" fill="{AMBER}">fuel alert</text></g></g>"""
+    return small("WORK · FLEET", "OmniFleet",
+                 ["Fleet monitoring — live map,", "alerts, fuel, vehicles and", "devices, roles and reports.", "Console, mobile apps, docs."],
+                 ["TanStack Start", "Expo", "Fumadocs"], visual, "OmniFleet — fleet monitoring platform")
+
+
+def awashlink():
+    def card(x, y, cur, sym, color):
+        return (f'<g transform="translate({x} {y})"><rect width="190" height="92" rx="14" fill="{color}" fill-opacity=".12" stroke="{color}" stroke-opacity=".45"/>'
+                f'<text x="16" y="26" class="mono" font-size="11" letter-spacing="2" fill="{color}">{cur} WALLET</text>'
+                f'<text x="16" y="62" class="sans" font-size="24" font-weight="700" fill="{TEXT}">{sym} ••••••</text>'
+                f'<rect x="150" y="14" width="24" height="16" rx="3" fill="{color}" fill-opacity=".35"/></g>')
+    visual = f"""<circle cx="460" cy="190" r="170" fill="url(#glowV)" opacity=".7"/>
+<g class="rise" {delay(3)}>{card(360, 70, "USD", "$", CYAN)}{card(360, 216, "ETB", "Br", VIOLET)}
+<g transform="translate(455 190)"><circle r="17" fill="{PANEL}" stroke="{LINE}"/>
+<text y="5" text-anchor="middle" class="mono" font-size="15" fill="{TEXT}">⇅<animateTransform attributeName="transform" type="rotate" values="0;0;180;180" keyTimes="0;.4;.6;1" dur="3s" repeatCount="indefinite"/></text></g>
+<circle r="3.5" fill="{CYAN}"><animateMotion dur="3s" repeatCount="indefinite" path="M420 162 L420 216"/><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></circle></g>"""
+    return small("WORK · FINTECH", "AwashLink",
+                 ["USD & ETB wallet for diaspora", "and local customers — send,", "convert, pay bills, virtual", "card. Web, mobile, agent", "portal and back-office."],
+                 ["TanStack Start", "React Native"], visual, "AwashLink — USD and ETB wallet")
 
 
 # ---------- stack ----------
 def stack():
     W, H = 1280, 330
     cols = [("frontend", VIOLET, ["TypeScript", "React", "Next.js", "TanStack Start", "TanStack Query", "Tailwind · shadcn/ui", "Motion"]),
-            ("mobile", CYAN, ["React Native", "Expo", "Expo Router", "SQLite (offline)"]),
-            ("backend", GREEN, ["Supabase", "PostgreSQL", "Node.js", "NestJS · Express", "Django", "Redis · MongoDB"]),
+            ("mobile", CYAN, ["React Native", "Expo", "Expo Router", "Kotlin modules", "SQLite (offline)", "EAS · OTA updates"]),
+            ("backend", GREEN, ["Supabase", "PostgreSQL", "Node.js", "NestJS · Express", "Neon · Better Auth", "BullMQ · Redis", "Django"]),
             ("ship", AMBER, ["Vercel", "AWS", "Docker", "Git"])]
     out, k = [], 0
     for c, (name, color, items) in enumerate(cols):
@@ -323,12 +365,13 @@ def footer():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    files = {"hero.svg": hero(), "vatflow.svg": vatflow(), "kiln.svg": kiln(), "pulse.svg": pulse(),
-             "motionary.svg": motionary(), "fleet.svg": fleet(), "stack.svg": stack(), "footer.svg": footer(),
-             "label-work.svg": label("01", "Selected work", "~/projects"),
-             "label-stack.svg": label("02", "Toolbox", "~/stack"),
-             "label-activity.svg": label("03", "Activity", "live · updates daily"),
-             "label-connect.svg": label("04", "Connect", "~/contact")}
+    files = {"hero.svg": hero(), "vatflow.svg": vatflow(), "kiln.svg": kiln(), "msync.svg": msync(),
+             "buildatlas.svg": buildatlas(), "omnifleet.svg": omnifleet(), "awashlink.svg": awashlink(), "stack.svg": stack(), "footer.svg": footer(),
+             "label-personal.svg": label("01", "Personal projects", "~/dev/personal"),
+             "label-work.svg": label("02", "At work", "~/dev/work"),
+             "label-stack.svg": label("03", "Toolbox", "~/stack"),
+             "label-activity.svg": label("04", "Activity", "live · updates daily"),
+             "label-connect.svg": label("05", "Connect", "~/contact")}
     import xml.dom.minidom
     for name, s in files.items():
         xml.dom.minidom.parseString(s.encode())  # self-check: every SVG is well-formed XML

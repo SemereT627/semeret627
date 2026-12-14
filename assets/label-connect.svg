@@ -23,7 +23,7 @@
 <rect width="1280" height="72" fill="#0B0D14"/>
 <rect width="1280" height="72" fill="url(#grid)"/>
 <rect x="0" y="0" width="4" height="72" fill="#7C3AED"/>
-<text x="32" y="45" class="mono" font-size="14" fill="#C4B5FD">04</text>
+<text x="32" y="45" class="mono" font-size="14" fill="#C4B5FD">05</text>
 <text x="70" y="45" class="sans" font-size="24" font-weight="700" fill="#E8EAF2">Connect</text>
 <text x="1248" y="45" text-anchor="end" class="mono" font-size="13" fill="#5B6278">~/contact</text>
 </g>
